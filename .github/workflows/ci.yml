@@ -23,7 +23,7 @@ jobs:
         run: npm ci
 
       - name: Run frontend unit tests
-        run: npx vitest run tests/books.test.js
+        run: npx vitest run --exclude server/tests/**
 
       - name: Install backend dependencies
         working-directory: server
