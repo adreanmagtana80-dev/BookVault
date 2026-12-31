@@ -11,6 +11,10 @@ const options = {
     },
     servers: [
       {
+        url: 'https://bookvault-o568.onrender.com',
+        description: 'Render production server'
+      },
+      {
         url: 'http://localhost:5000',
         description: 'Local development server'
       }
