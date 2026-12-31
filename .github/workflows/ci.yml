@@ -1,4 +1,5 @@
-name: BookVault CI
+
+name: BookVault CI/CD
 
 on:
   push:
@@ -28,3 +29,12 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+  deploy:
+    needs: test-and-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Backend to Render
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
